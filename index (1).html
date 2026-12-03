@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarjeta de sellos · Pasca Time</title>
+<meta name="theme-color" content="#efeae0">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Play Chickens';src:url('play-chickens.ttf') format('truetype');font-display:swap}
+:root{color-scheme:light;--bg:#efeae0;--card:#fffdf7;--ink:#2a2920;--vino:#541711;--rojo:#a3321a;--verde:#7a7a40;--claro:#d1d0a7;--line:#e0d9c8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif}
+body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:440px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.top img{width:40px;height:40px}
+h1{font-family:'Play Chickens',Anton,Impact,sans-serif;font-weight:400;font-size:26px;color:var(--vino);margin:0;line-height:1}
+h2{font-family:'Play Chickens',Anton,Impact,sans-serif;font-weight:400;font-size:22px;color:var(--vino);margin:0 0 6px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+p{margin:6px 0;font-size:14px;line-height:1.45}
+.mut{color:#7b7769;font-size:12.5px}
+label{display:block;font-weight:600;font-size:13px;margin-top:10px}
+input,select{width:100%;padding:11px 12px;margin-top:4px;font:inherit;font-size:16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--rojo);outline-offset:1px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:12px}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--rojo)}
+button{width:100%;margin-top:14px;padding:12px;font:inherit;font-weight:600;font-size:15px;color:#fff;background:var(--rojo);border:0;border-radius:980px;cursor:pointer}
+button:disabled{opacity:.6}
+button.l{background:none;color:var(--rojo);margin-top:8px;padding:8px;font-size:13px;text-decoration:underline}
+.err{color:#b00020;font-size:13px;font-weight:600;min-height:18px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0 8px}
+.s{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;font-weight:600;color:var(--verde);min-height:50px}
+.c{width:100%;aspect-ratio:1;border-radius:50%;border:2px dashed var(--claro);display:grid;place-items:center;font-size:11px;color:#a7a487}
+.c img{width:100%;height:100%;border-radius:50%}
+.s.f .c{border:2px solid var(--vino);background:var(--bg)}
+.s.pm .c{border-color:var(--verde)}
+.hi{background:var(--claro);border-radius:14px;padding:10px 12px;font-size:13.5px;margin-top:8px}
+.hi.ok{background:#dfe8c7}
+.hi.cu{background:#f6d9cf}
+.cen{text-align:center;padding:40px 10px}
+.wal{min-height:calc(100vh - 28px);min-height:calc(100dvh - 28px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;justify-content:center;gap:10px}
+.pc{background:linear-gradient(160deg,#6a1d14,#541711);color:#fff6ea;border-radius:22px;padding:14px;box-shadow:0 8px 20px rgba(84,23,17,.25)}
+.ph{display:flex;align-items:center;gap:8px}
+.ph img{width:30px;height:30px;filter:brightness(0) invert(1)}
+.ph b{font-family:'Play Chickens',Anton,Impact,sans-serif;font-weight:400;font-size:22px}
+.nm{font-size:12px;opacity:.8;margin:2px 0 10px 38px}
+.sg{background:var(--card);border-radius:16px;padding:12px 12px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
+.sl{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--claro)}
+.sl img{width:76%;opacity:.16;filter:grayscale(1)}
+.sl.f{border:2px solid var(--vino);background:var(--bg)}
+.sl.f img{opacity:1;filter:none}
+.sl em{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:var(--verde);color:#fff;font-style:normal;font-size:8.5px;font-weight:700;padding:1px 6px;border-radius:980px;white-space:nowrap}
+.pf{display:flex;justify-content:space-between;font-size:12.5px;margin-top:10px;opacity:.9}
+.pc.cum{background:linear-gradient(160deg,#b5391c,#a3321a);display:flex;align-items:center;gap:12px;padding:12px 14px}
+.ce{font-size:40px;line-height:1}
+.cum b{display:block;font-size:15px}
+.cum small{font-size:13px}
+.st{background:var(--card);border-radius:16px;padding:10px 12px;font-size:13px;line-height:1.35}
+.st b{display:block;font-weight:600}
+.st span{display:block;color:#7b7769;font-size:12px;margin-top:3px}
+.lg{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10.5px;color:#7b7769}
+.lg button{width:auto;margin:0;padding:2px 6px;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="logo.png" alt=""><h1>Pasca Time</h1></div>
+  <div id="app"><div class="cen mut">Cargando tu tarjeta…</div></div>
+</main>
+<script>
+const SB='https://fwsnmzzgiuatrclvcxwk.supabase.co',KEY='sb_publishable_FiMEl7FV_McckIFXbwW2PQ_CBwH9mi6';
+const app=document.getElementById('app');
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const ERR={nombre:'Escribe tu nombre.',celular:'Revisa tu celular: son 10 dígitos.',pin_formato:'Tu PIN son 4 números.',mes:'Elige tu mes de cumpleaños.',existe:'Ese celular ya tiene tarjeta. Toca "Ya tengo tarjeta" y entra con tu PIN.',no_existe:'No encontramos ese celular. ¿Te registras?',pin:'PIN incorrecto.',bloqueado:'Demasiados intentos. Prueba de nuevo en 15 minutos.',lleno:'¡Tu tarjeta está llena! Canjea tu pasca gratis en el carrito.',ya_hoy:'Hoy ya tienes tu sello. ¡Pasca mañana!',espera:'Espera unos minutos para volver a pedir tu sello.',token:'No pudimos reconocer tu teléfono. Intenta de nuevo.'};
+let mem=null,timer=null;
+const tget=()=>{try{return localStorage.getItem('pasca_t')||mem}catch(e){return mem}};
+const tset=t=>{mem=t;try{t?localStorage.setItem('pasca_t',t):localStorage.removeItem('pasca_t')}catch(e){}};
+const nuevo=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')};
+async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});if(!r.ok)throw new Error('http');return r.json()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const pedir=new URLSearchParams(location.search).has('q');
+
+function vistaRegistro(){
+  stop();document.querySelector('.top').style.display='';
+  app.innerHTML=`<div class="card"><h2>¡Hola, Pascalover!</h2><p>Crea tu tarjeta y junta sellos con cada visita. Al 4.º, tu pasca al 50 %; al 8.º, ¡gratis!</p>
+  <label>Nombre<input id="n" autocomplete="name" maxlength="60"></label>
+  <label>Celular<input id="c" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
+  <label>Mes de tu cumpleaños<select id="m"><option value="">Elige…</option>${MESES.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></label>
+  <label>Crea un PIN de 4 números<input id="p" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+  <p class="mut">Con tu PIN recuperas tu tarjeta si cambias de teléfono.</p>
+  <label class="chk"><input id="w" type="checkbox" checked>Quiero recibir mi tarjeta por WhatsApp</label>
+  <div class="err" id="e"></div><button id="b">Crear mi tarjeta</button>
+  <button class="l" id="x">Ya tengo tarjeta</button></div>`;
+  $('x').onclick=vistaEntrar;
+  $('b').onclick=async()=>{
+    const b=$('b');b.disabled=true;$('e').textContent='';
+    try{const t=tget()||nuevo();
+      const r=await rpc('cliente_registrar',{p_nombre:$('n').value,p_celular:$('c').value,p_pin:$('p').value,p_mes:parseInt($('m').value)||null,p_quiere_wa:$('w').checked,p_token:t});
+      if(r.ok){tset(t);vistaTarjeta(r)}else{$('e').textContent=ERR[r.error]||'Algo salió mal. Intenta de nuevo.'}
+    }catch(e){$('e').textContent='Sin conexión. Revisa tu internet.'}
+    b.disabled=false}}
+
+function vistaEntrar(){
+  stop();document.querySelector('.top').style.display='';
+  app.innerHTML=`<div class="card"><h2>Entra a tu tarjeta</h2>
+  <label>Celular<input id="c" type="tel" inputmode="tel" autocomplete="tel"></label>
+  <label>Tu PIN<input id="p" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+  <div class="err" id="e"></div><button id="b">Entrar</button>
+  <button class="l" id="x">Soy nuevo, quiero mi tarjeta</button></div>`;
+  $('x').onclick=vistaRegistro;
+  $('b').onclick=async()=>{
+    const b=$('b');b.disabled=true;$('e').textContent='';
+    try{const t=tget()||nuevo();
+      const r=await rpc('cliente_entrar',{p_celular:$('c').value,p_pin:$('p').value,p_token:t});
+      if(r.ok){tset(t);vistaTarjeta(r)}else{$('e').textContent=ERR[r.error]||'Algo salió mal. Intenta de nuevo.'}
+    }catch(e){$('e').textContent='Sin conexión. Revisa tu internet.'}
+    b.disabled=false}}
+
+function vistaTarjeta(d,aviso){
+  stop();document.querySelector('.top').style.display='none';
+  const s=d.sellos;
+  let celdas='';
+  for(let i=1;i<=8;i++){const f=i<=s,lab=i===4?'50 %':i===8?'GRATIS':'';
+    celdas+=`<div class="sl${f?' f':''}"><img src="logo.png" alt="">${lab?`<em>${lab}</em>`:''}</div>`}
+  const falta=s<4?4-s:s<8?8-s:0;
+  let t1;
+  if(s>=8)t1='¡Tu pasca gratis te espera! Muéstrala en el carrito. 🍝';
+  else if(s>=4&&!d.medio_usado)t1=`¡Ya puedes canjear tu pasca al 50 %! Te faltan ${8-s} para la gratis.`;
+  else if(s>=4)t1=`Te faltan ${8-s} para tu pasca gratis.`;
+  else t1=`Te faltan ${4-s} para tu pasca al 50 %.`;
+  let t2='';
+  if(aviso)t2=esc(aviso);
+  else if(d.visita_pendiente)t2='⏳ Solicitud enviada. En cuanto la aprueben, se suma tu sello.';
+  else if(d.visita_hoy)t2='✅ Hoy ya sumaste tu sello. Pasca la próxima.';
+  else if(d.espera_segundos>0)t2=`Podrás volver a pedir tu sello en unos ${Math.ceil(d.espera_segundos/60)} min.`;
+  else if(s<8)t2='Escanea el QR del carrito para sumar tu sello 📲';
+  const cum=d.regalo_disponible?`<div class="pc cum"><span class="ce">🎂</span><div><b>¡Feliz cumple, ${esc(d.nombre.split(' ')[0])}!</b><small>${esc(d.regalo_texto)}</small></div></div>`:'';
+  app.innerHTML=`<div class="wal"><div class="pc"><div class="ph"><img src="logo.png" alt=""><b>Tarjeta Pascalover</b></div><div class="nm">${esc(d.nombre)}</div><div class="sg">${celdas}</div><div class="pf"><span>Faltan: ${falta}</span><span>Sellos: ${s}/8</span></div></div>${cum}<div class="st"><b>${t1}</b>${t2?`<span>${t2}</span>`:''}</div><div class="lg"><span>${esc(d.leyenda)}</span><button class="l" id="x">Salir</button></div></div>`;
+  $('x').onclick=()=>{tset(null);vistaEntrar()};
+  if(d.visita_pendiente||d.espera_segundos>0)timer=setInterval(refrescar,6000)}
+
+function stop(){if(timer){clearInterval(timer);timer=null}}
+async function refrescar(){
+  if(document.hidden)return;
+  try{const r=await rpc('cliente_estado',{p_token:tget()});if(r.ok)vistaTarjeta(r)}catch(e){}}
+
+async function inicio(){
+  const t=tget();
+  if(!t)return vistaRegistro();
+  try{
+    let r=await rpc('cliente_estado',{p_token:t});
+    if(!r.ok)return vistaEntrar();
+    let aviso='';
+    if(pedir){
+      history.replaceState(null,'',location.pathname);
+      const q=await rpc('cliente_pedir_visita',{p_token:t});
+      if(q.ok)r=q;else if(q.error&&q.error!=='sin_sesion')aviso=ERR[q.error]||''}
+    vistaTarjeta(r,aviso)
+  }catch(e){app.innerHTML='<div class="card"><p>No pudimos conectarnos. Revisa tu internet e intenta de nuevo.</p><button id="b">Reintentar</button></div>';$('b').onclick=inicio}}
+inicio();
+</script>
+</body>
+</html>
